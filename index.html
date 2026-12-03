@@ -20,6 +20,7 @@
     --ok:#2f7d4f;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:clip}
   html{-webkit-text-size-adjust:100%}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;line-height:1.55;font-size:17px;
     background-color:var(--manto);
@@ -119,6 +120,9 @@
   /* fotos reais (CONFIG.imagens) */
   .foto{display:block;width:100%;margin:12px 0 16px;border-radius:18px;overflow:hidden;border:2px solid var(--ouro);box-shadow:0 12px 30px rgba(0,0,0,.35);background:var(--manto-esc)}
   .foto img{display:block;width:100%;height:auto}
+  .foto[data-img="topo"],.foto.topo{position:relative;left:50%;transform:translateX(-50%);width:100vw;max-width:620px;border-radius:0;border-left:0;border-right:0}
+  @media(min-width:620px){.foto[data-img="topo"],.foto.topo{border-radius:18px;border:2px solid var(--ouro)}}
+  .foto[data-img="topo"] img,.foto.topo img{width:100%;height:auto}
   [data-so-foto]{display:none}
   .foto[data-img="produto"]{max-width:230px;margin-left:auto;margin-right:auto}
 </style>
@@ -283,7 +287,7 @@ fbq('track', 'PageView');
 <script>
 /* =================== CONFIGURAÇÃO =================== */
 const CONFIG = {
-  checkoutUrl: "https://SEU-CHECKOUT-AQUI.com/novena", // troque pelo link do checkout (Hotmart/Kiwify etc.)
+  checkoutUrl: "https://pay.cakto.com.br/mmb5ruu_1406086", // troque pelo link do checkout (Hotmart/Kiwify etc.)
   preco: "R$ 29",
   precoForma: "pagamento único · acesso imediato",
   passarNomeNoCheckout: true, // adiciona ?nome=...&corrente=... (e as UTMs da página) ao link
@@ -316,41 +320,41 @@ document.querySelectorAll("[data-img]").forEach(el=>{
 /* =================== AS 9 CORRENTES =================== */
 const CORRENTES = {
   vicios:{nome:"Corrente dos Vícios",curta:"dos vícios",
-    titulo:"Algo está tentando ocupar o lugar que é de Deus na vida d{o} {N}.",
+    titulo:"Algo está tentando ocupar o lugar que é de Deus na vida de {N}.",
     texto:["Pode ser a bebida, a droga, o jogo, ou até o celular que não sai da mão. A corrente dos vícios começa pequena: “é só no fim de semana”, “é só pra relaxar”. E, quando a mãe percebe, ela já está apertando.","O vício não é falta de amor por você. É uma corrente. E corrente não se quebra na força do grito."],
-    porque:"Você talvez reze pedindo que {o} {N} “mude”. Mas quem está acorrentado não consegue mudar sozinho. Primeiro a corrente precisa cair."},
+    porque:"Você talvez reze pedindo que {N} “mude”. Mas quem está acorrentado não consegue mudar sozinho. Primeiro a corrente precisa cair."},
   companhias:{nome:"Corrente das Más Companhias",curta:"das más companhias",
-    titulo:"Tem gente puxando {o} {N} para longe de casa.",
+    titulo:"Tem gente puxando {N} para longe de casa.",
     texto:["Você conhece aquela sensação: o telefone toca, {ele} sai, e você não sabe com quem está nem a que horas volta. As companhias erradas não chegam de uma vez. Elas vão ocupando, aos poucos, o espaço que antes era da família.","Proibir quase nunca funciona, e você já sabe disso. Quanto mais você puxa de um lado, mais eles puxam do outro."],
-    porque:"A oração genérica pede “proteção”. Mas a corrente das más companhias pede algo específico: que Deus coloque as pessoas certas no caminho d{o} {N} e afaste as erradas."},
+    porque:"A oração genérica pede “proteção”. Mas a corrente das más companhias pede algo específico: que Deus coloque as pessoas certas no caminho de {N} e afaste as erradas."},
   revolta:{nome:"Corrente da Revolta",curta:"da revolta",
-    titulo:"Por trás da raiva d{o} {N} existe uma ferida.",
-    texto:["Responde atravessado, bate a porta, transforma qualquer conversa em briga. E você fica se perguntando onde foi que errou.","A revolta é uma corrente que prende o coração por dentro. Muitas vezes ela esconde uma dor que {o} {N} não sabe colocar em palavras."],
+    titulo:"Por trás da raiva de {N} existe uma ferida.",
+    texto:["Responde atravessado, bate a porta, transforma qualquer conversa em briga. E você fica se perguntando onde foi que errou.","A revolta é uma corrente que prende o coração por dentro. Muitas vezes ela esconde uma dor que {N} não sabe colocar em palavras."],
     porque:"Quando a casa vira campo de batalha, a mãe passa a rezar cansada, magoada e com medo. A oração certa começa curando o ambiente antes de curar a pessoa."},
   mentira:{nome:"Corrente da Mentira",curta:"da mentira",
-    titulo:"{O} {N} está carregando algo que não tem coragem de contar.",
+    titulo:"{N} está carregando algo que não tem coragem de contar.",
     texto:["Você sente. Mãe sempre sente. As histórias não fecham, o celular vive virado para baixo, e “tá tudo bem” virou a resposta para tudo.","A mentira é uma corrente que isola. Quanto mais {ele} esconde, mais sozinh{o} fica com aquilo que esconde."],
-    porque:"Você não precisa descobrir tudo. Precisa pedir que a verdade venha à luz sem destruir {o} {N}, e que {ele} encontre em você um lugar seguro para voltar."},
+    porque:"Você não precisa descobrir tudo. Precisa pedir que a verdade venha à luz sem destruir {N}, e que {ele} encontre em você um lugar seguro para voltar."},
   fe:{nome:"Corrente do Afastamento da Fé",curta:"do afastamento da fé",
-    titulo:"{O} {N} se afastou de Deus. Mas Deus não se afastou d{ele}.",
+    titulo:"{N} se afastou de Deus. Mas Deus não se afastou d{ele}.",
     texto:["{Ele} já foi à missa com você, já rezou antes de dormir. Hoje diz que “não precisa disso”, ou simplesmente não vai mais.","Essa é a corrente que segura todas as outras, porque quem se afasta da fé fica sem proteção para todo o resto."],
-    porque:"Discutir religião quase sempre afasta mais. A oração faz o que a conversa não consegue: alcança o coração d{o} {N} sem precisar de convencimento."},
+    porque:"Discutir religião quase sempre afasta mais. A oração faz o que a conversa não consegue: alcança o coração de {N} sem precisar de convencimento."},
   tristeza:{nome:"Corrente da Tristeza Escondida",curta:"da tristeza escondida",
-    titulo:"{O} {N} pode estar sorrindo para todo mundo e chorando por dentro.",
+    titulo:"{N} pode estar sorrindo para todo mundo e chorando por dentro.",
     texto:["Fica trancad{o} no quarto, dorme demais ou não dorme, perdeu a vontade de coisas de que gostava. Quando você pergunta, a resposta é “nada”.","A tristeza escondida é a corrente mais silenciosa, e por isso a mais perigosa. Ela não faz barulho, só vai apertando."],
-    porque:"Sua oração alcança onde o seu abraço não alcança. Mas, junto com ela, não deixe de procurar ajuda profissional se perceber sinais de que {o} {N} não está bem."},
+    porque:"Sua oração alcança onde o seu abraço não alcança. Mas, junto com ela, não deixe de procurar ajuda profissional se perceber sinais de que {N} não está bem."},
   rumo:{nome:"Corrente da Falta de Rumo",curta:"da falta de rumo",
-    titulo:"{O} {N} parece parad{o} enquanto a vida passa.",
+    titulo:"{N} parece parad{o} enquanto a vida passa.",
     texto:["Não termina o que começa, não firma em trabalho nem em estudo, adia tudo para “depois”. E você fica com medo de como vai ser quando não estiver mais aqui para segurar as pontas.","Falta de rumo não é preguiça. É uma corrente que prende os pés e tira a vontade de caminhar."],
-    porque:"Você talvez reze pedindo um emprego ou uma faculdade para {o} {N}. Mas antes de qualquer porta abrir, é a corrente que precisa cair, para que {ele} tenha forças de atravessá-la."},
+    porque:"Você talvez reze pedindo um emprego ou uma faculdade para {N}. Mas antes de qualquer porta abrir, é a corrente que precisa cair, para que {ele} tenha forças de atravessá-la."},
   relacionamento:{nome:"Corrente do Relacionamento que Faz Mal",curta:"do relacionamento que faz mal",
-    titulo:"Alguém está tirando a paz d{o} {N}, e a sua também.",
-    texto:["Você vê {o} {N} mudando de jeito, se afastando da família, se diminuindo por causa de outra pessoa. E qualquer palavra sua parece empurrar {ele} ainda mais para lá.","Essa corrente é difícil porque vem disfarçada de amor."],
-    porque:"Atacar a outra pessoa quase sempre une o casal contra a mãe. A oração certa pede que os olhos d{o} {N} se abram no tempo de Deus, e que {ele} saiba que a porta de casa continua aberta."},
+    titulo:"Alguém está tirando a paz de {N}, e a sua também.",
+    texto:["Você vê {N} mudando de jeito, se afastando da família, se diminuindo por causa de outra pessoa. E qualquer palavra sua parece empurrar {ele} ainda mais para lá.","Essa corrente é difícil porque vem disfarçada de amor."],
+    porque:"Atacar a outra pessoa quase sempre une o casal contra a mãe. A oração certa pede que os olhos de {N} se abram no tempo de Deus, e que {ele} saiba que a porta de casa continua aberta."},
   afastamento:{nome:"Corrente do Afastamento da Mãe",curta:"do afastamento da mãe",
-    titulo:"Existe uma distância entre você e {o} {N} que dói todos os dias.",
+    titulo:"Existe uma distância entre você e {N} que dói todos os dias.",
     texto:["Antes vocês conversavam. Hoje as mensagens ficam sem resposta, as visitas rareiam, os abraços ficaram curtos. Você não sabe exatamente quando foi que se perderam um do outro.","Essa corrente prende os dois lados: {ele} se afasta, e você se culpa."],
-    porque:"Nossa Senhora também viu o Filho partir, e esperou. Ela entende essa dor como ninguém. A oração certa reconstrói a ponte entre o seu coração e o d{o} {N}."}
+    porque:"Nossa Senhora também viu o Filho partir, e esperou. Ela entende essa dor como ninguém. A oração certa reconstrói a ponte entre o seu coração e o de {N}."}
 };
 const ORDEM = ["vicios","companhias","fe","tristeza","revolta","mentira","relacionamento","rumo","afastamento"];
 
@@ -462,7 +466,7 @@ function calcular(){
 /* =================== CARREGANDO =================== */
 function carregar(){
   mostra("t-carregando");
-  $("#carregando-titulo").textContent = `Preparando a oração d${st.sexo==="f"?"a":"o"} ${st.nome}…`;
+  $("#carregando-titulo").textContent = `Preparando a oração de ${st.nome}…`;
   const lis = document.querySelectorAll("#etapas li");
   lis.forEach(l=>l.classList.remove("feito"));
   lis.forEach((l,k)=>setTimeout(()=>l.classList.add("feito"), 700*(k+1)));
@@ -475,9 +479,9 @@ function resultado(){
   const C = CORRENTES[principal], C2 = CORRENTES[segunda];
   const f = st.sexo==="f", o = f?"a":"o", O = f?"A":"O";
   document.querySelectorAll(".nm").forEach(e=>e.textContent = st.nome);
-  document.querySelectorAll(".pelo-nm").forEach(e=>e.textContent = `pel${o} ${st.nome}`);
-  document.querySelectorAll(".nm-de").forEach(e=>e.textContent = `d${o} ${st.nome}`);
-  $("#r-pre").textContent = `A corrente principal d${o} ${st.nome} é a`;
+  document.querySelectorAll(".pelo-nm").forEach(e=>e.textContent = `por ${st.nome}`);
+  document.querySelectorAll(".nm-de").forEach(e=>e.textContent = `de ${st.nome}`);
+  $("#r-pre").textContent = `A corrente principal de ${st.nome} é a`;
   $("#r-corrente").textContent = C.nome;
   $("#r-seg").textContent = `E ela está segurando a corrente ${C2.curta}.`;
   $("#r-titulo").textContent = pron(C.titulo);
@@ -487,7 +491,7 @@ function resultado(){
   $("#r-cor2").textContent = C.curta;
   $("#r-oracao").innerHTML =
     `Ó Mãe Aparecida, que diante de Zacarias fizestes cair as correntes, olhai agora para ${f?"a minha":"o meu"} ${st.rel||(f?"filha":"filho")} <em>${st.nome}</em>.<br><br>`+
-    `Vós conheceis o coração d${o} ${st.nome} melhor do que eu. Coloco aos vossos pés a <em>${C.nome.toLowerCase()}</em>, que hoje ${f?"a":"o"} prende e ${f?"a":"o"} afasta de mim e de Deus.<br><br>`+
+    `Vós conheceis o coração de ${st.nome} melhor do que eu. Coloco aos vossos pés a <em>${C.nome.toLowerCase()}</em>, que hoje ${f?"a":"o"} prende e ${f?"a":"o"} afasta de mim e de Deus.<br><br>`+
     `Onde a minha voz já não alcança, que alcance o vosso amor. Cobri ${st.nome} com o vosso manto, intercedei por ${f?"ela":"ele"} junto ao vosso Filho Jesus e não deixeis que nada ${f?"a":"o"} separe d'Ele.<br><br>`+
     `Nossa Senhora da Conceição Aparecida, rogai por <em>${st.nome}</em>. Amém.`;
   const lista = $("#lista-correntes"); lista.innerHTML="";
