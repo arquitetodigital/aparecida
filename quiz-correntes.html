@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a55">
+<title>Qual corrente está afastando o seu filho de você?</title>
+<meta name="description" content="Responda 7 perguntas e descubra qual corrente prende o seu filho e qual oração rezar por ele esta noite, aos pés de Nossa Senhora Aparecida.">
+<style>
+  /* ====== IDENTIDADE: o manto de Nossa Senhora Aparecida (azul-marinho, dourado e branco) ====== */
+  :root{
+    --manto:#0f2a55; --manto-2:#1d4785; --manto-esc:#081a38;
+    --ouro:#c9a24a; --ouro-claro:#ecd9a0; --ouro-esc:#8f6c24;
+    --branco:#ffffff; --papel:#fffdf8; --texto:#1d2a40; --suave:#5d6880; --linha:#e7dcc2;
+    --ok:#2f7d4f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;line-height:1.55;font-size:17px;
+    background-color:var(--manto);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(236,217,160,.22), rgba(236,217,160,0) 340px),
+      radial-gradient(rgba(236,217,160,.55) 1px, transparent 1.6px),
+      radial-gradient(rgba(255,255,255,.35) .8px, transparent 1.4px),
+      linear-gradient(180deg,var(--manto-2) 0%,var(--manto) 38%,var(--manto-esc) 100%);
+    background-size:auto, 58px 58px, 37px 37px, auto;
+    background-position:0 0, 0 0, 19px 23px, 0 0;
+    background-attachment:scroll, fixed, fixed, fixed;
+    min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:18px 18px 48px;min-height:100vh}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:#fff}
+  h1{font-size:29px;margin:8px 0 12px}
+  h2{font-size:24px;margin:6px 0 14px}
+  h3{font-size:19px;margin:0 0 8px}
+  p{margin:0 0 12px}
+  b,strong{font-weight:700}
+  .ouro-t{color:var(--ouro-claro)}
+  .sub{color:#d5deee}
+  .centro{text-align:center}
+  /* faixa dourada do manto */
+  .topo{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ouro-claro);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .barra-ouro{height:3px;border:0;margin:14px auto;width:120px;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+  /* imagem de Nossa Senhora */
+  .ns{display:block;margin:0 auto}
+  .ns svg,.ns img{display:block;width:100%;height:100%;object-fit:contain}
+  .ns-brilho{filter:drop-shadow(0 0 18px rgba(236,217,160,.45))}
+  /* cartões brancos (leitura) */
+  .cartao{background:var(--papel);color:var(--texto);border-radius:18px;padding:20px 18px;margin:0 0 18px;border:1px solid var(--ouro-claro);box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+  .cartao h2,.cartao h3{color:var(--manto)}
+  .cartao .sub,.cartao .nota{color:var(--suave)}
+  .cartao.borda-ouro{border:2px solid var(--ouro)}
+  /* botões */
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:18px 16px;font-size:18px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;
+    background:linear-gradient(180deg,#e8c868,var(--ouro));color:var(--manto-esc);box-shadow:0 6px 0 var(--ouro-esc),0 10px 24px rgba(0,0,0,.3);transition:transform .08s, box-shadow .08s}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ouro-esc)}
+  .btn.azul{background:linear-gradient(180deg,var(--manto-2),var(--manto));color:#fff;box-shadow:0 6px 0 var(--manto-esc)}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+  .nota{font-size:13px;color:#c3cde0;text-align:center;margin-top:10px}
+  .divisor{text-align:center;color:var(--ouro);margin:24px 0 16px;letter-spacing:.4em}
+  ul.inclui{list-style:none;margin:6px 0 4px}
+  ul.inclui li{padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed var(--linha)}
+  ul.inclui li:last-child{border-bottom:0}
+  ul.inclui li:before{content:"✦";position:absolute;left:2px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--manto);color:var(--ouro-claro);font-size:12px;display:grid;place-items:center}
+  .preco{text-align:center;margin:16px 0}
+  .preco .valor{font-size:42px;font-weight:800;color:var(--manto);font-family:Georgia,serif}
+  .preco .forma{color:var(--suave);font-size:14px}
+  .garantia{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--suave);margin-top:16px}
+  .garantia svg{flex:0 0 42px}
+  details{background:var(--papel);color:var(--texto);border:1px solid var(--ouro-claro);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;color:var(--manto)}
+  details p{margin:10px 0 0;color:var(--suave);font-size:15.5px}
+  .rodape{font-size:12.5px;color:#aab6cc;text-align:center;margin-top:28px;line-height:1.5}
+  .fixo{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,26,56,0),var(--manto-esc) 40%);z-index:5}
+  .oracao{background:#fffaf0;border:1px solid var(--ouro-claro);border-left:4px solid var(--ouro);border-radius:12px;padding:18px;font-family:Georgia,serif;font-size:17px;line-height:1.65;color:var(--texto)}
+  .oracao em{color:var(--manto);font-style:normal;font-weight:700}
+  .correntes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px;font-size:14px}
+  .correntes span{background:#f1ede2;color:var(--texto);border-radius:8px;padding:7px 9px}
+  .correntes span.hl{background:var(--manto);color:#fff;box-shadow:inset 0 0 0 2px var(--ouro)}
+
+  /* ====== QUIZ ====== */
+  .tela{display:none;animation:entra .35s ease}
+  .tela.ativa{display:block}
+  @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .cab{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .cab .topo{justify-content:flex-start;font-size:11.5px}
+  .prog{height:7px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:4px 0 4px}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ouro-claro),var(--ouro));transition:width .35s}
+  .passo{font-size:13px;color:#c3cde0;margin-bottom:16px}
+  .ops{display:grid;gap:10px}
+  .op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--papel);border:2px solid transparent;border-radius:14px;padding:15px 14px;font-size:16.5px;color:var(--texto);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:border-color .15s, background .15s}
+  .op:hover{border-color:var(--ouro-claro)}
+  .op.sel{border-color:var(--ouro);background:#fbf1d6}
+  .op .ic{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--linha);display:grid;place-items:center;font-size:13px;color:transparent}
+  .op.sel .ic{background:var(--manto);border-color:var(--ouro);color:var(--ouro-claro)}
+  .campo{width:100%;padding:16px;border:2px solid var(--ouro-claro);border-radius:14px;font-size:19px;background:#fff;color:var(--texto);margin:4px 0 14px}
+  .campo:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 4px rgba(201,162,74,.3)}
+  .voltar{background:none;border:0;color:#c3cde0;font-size:14px;margin-top:16px;cursor:pointer;display:block;width:100%}
+  .carregando{text-align:center;padding-top:26px}
+  .pulsa{animation:pulsa 2.4s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{filter:drop-shadow(0 0 10px rgba(236,217,160,.35))}50%{filter:drop-shadow(0 0 28px rgba(236,217,160,.85))}}
+  .etapas{list-style:none;text-align:left;margin:22px auto 0;max-width:320px}
+  .etapas li{padding:8px 0;color:#c3cde0;display:flex;gap:10px;align-items:center;opacity:.35;transition:opacity .3s}
+  .etapas li.feito{opacity:1;color:#fff}
+  .etapas li.feito b{color:var(--ouro-claro)}
+  .selo{background:linear-gradient(180deg,var(--manto-2),var(--manto-esc));border:2px solid var(--ouro);color:#fff;border-radius:20px;padding:18px 18px 22px;text-align:center;margin:10px 0 20px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .selo small{display:block;color:var(--ouro-claro);letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin:6px 0}
+  .selo .nome-corrente{font-family:Georgia,serif;font-size:26px;line-height:1.2}
+  .selo .seg{margin-top:10px;font-size:14px;color:#d5deee}
+  .produto{display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,var(--manto-2),var(--manto));border-radius:14px;padding:14px;margin:-2px 0 14px;color:#fff}
+  .produto b{font-family:Georgia,serif;font-size:18px;display:block;line-height:1.2}
+  .produto span{font-size:13px;color:var(--ouro-claro)}
+  .marca-dagua{position:absolute;right:10px;top:10px;opacity:.12;pointer-events:none}
+  /* fotos reais (CONFIG.imagens) */
+  .foto{display:block;width:100%;margin:12px 0 16px;border-radius:18px;overflow:hidden;border:2px solid var(--ouro);box-shadow:0 12px 30px rgba(0,0,0,.35);background:var(--manto-esc)}
+  .foto img{display:block;width:100%;height:auto}
+  [data-so-foto]{display:none}
+  .foto[data-img="produto"]{max-width:230px;margin-left:auto;margin-right:auto}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1038495935667524');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1038495935667524&ev=PageView&noscript=1"/></noscript>
+<!-- Fim Meta Pixel -->
+</head>
+<body>
+<!-- A imagem de Nossa Senhora (ilustração própria). Para usar uma foto sua, preencha CONFIG.imagemNossaSenhora -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="ns" viewBox="0 0 200 270">
+<defs>
+<radialGradient id="ns-aura" cx="50%" cy="47%" r="50%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".45" stop-color="#e9cf86" stop-opacity=".55"/><stop offset="1" stop-color="#e9cf86" stop-opacity="0"/></radialGradient>
+<linearGradient id="ns-manto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21508f"/><stop offset="1" stop-color="#0a1f44"/></linearGradient>
+<linearGradient id="ns-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".5" stop-color="#d1a94e"/><stop offset="1" stop-color="#9c7629"/></linearGradient>
+</defs>
+<circle cx="100" cy="128" r="100" fill="url(#ns-aura)"/>
+<path d="M162.0,125.8 L199.0,128.0 L162.0,130.2ZM161.4,136.6 L184.7,142.9 L160.6,140.9ZM159.0,147.2 L193.0,161.9 L157.5,151.2ZM154.7,157.1 L174.5,171.0 L152.6,160.9ZM148.9,166.2 L175.8,191.6 L146.1,169.5ZM141.5,174.1 L155.3,193.9 L138.2,176.9ZM132.9,180.6 L149.5,213.7 L129.1,182.7ZM123.2,185.5 L129.4,208.8 L119.2,187.0ZM112.9,188.6 L117.2,225.5 L108.6,189.4ZM102.2,190.0 L100.0,214.0 L97.8,190.0ZM91.4,189.4 L82.8,225.5 L87.1,188.6ZM80.8,187.0 L70.6,208.8 L76.8,185.5ZM70.9,182.7 L50.5,213.7 L67.1,180.6ZM61.8,176.9 L44.7,193.9 L58.5,174.1ZM53.9,169.5 L24.2,191.6 L51.1,166.2ZM47.4,160.9 L25.5,171.0 L45.3,157.1ZM42.5,151.2 L7.0,161.9 L41.0,147.2ZM39.4,140.9 L15.3,142.9 L38.6,136.6ZM38.0,130.2 L1.0,128.0 L38.0,125.8ZM38.6,119.4 L15.3,113.1 L39.4,115.1ZM41.0,108.8 L7.0,94.1 L42.5,104.8ZM45.3,98.9 L25.5,85.0 L47.4,95.1ZM51.1,89.8 L24.2,64.4 L53.9,86.5ZM58.5,81.9 L44.7,62.1 L61.8,79.1ZM67.1,75.4 L50.5,42.3 L70.9,73.3ZM76.8,70.5 L70.6,47.2 L80.8,69.0ZM87.1,67.4 L82.8,30.5 L91.4,66.6ZM97.8,66.0 L100.0,42.0 L102.2,66.0ZM108.6,66.6 L117.2,30.5 L112.9,67.4ZM119.2,69.0 L129.4,47.2 L123.2,70.5ZM129.1,73.3 L149.5,42.3 L132.9,75.4ZM138.2,79.1 L155.3,62.1 L141.5,81.9ZM146.1,86.5 L175.8,64.4 L148.9,89.8ZM152.6,95.1 L174.5,85.0 L154.7,98.9ZM157.5,104.8 L193.0,94.1 L159.0,108.8ZM160.6,115.1 L184.7,113.1 L161.4,119.4Z" fill="#e2c36f" opacity=".55"/>
+<path d="M100 64C81 64 72 80 69 102C64 142 52 192 38 240Q100 258 162 240C148 192 136 142 131 102C128 80 119 64 100 64Z" fill="url(#ns-manto)" stroke="url(#ns-ouro)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M80.0,108.8 L80.8,110.8 L83.0,111.0 L81.4,112.4 L81.9,114.6 L80.0,113.4 L78.1,114.6 L78.6,112.4 L77.0,111.0 L79.2,110.8ZM120.0,108.8 L120.8,110.8 L123.0,111.0 L121.4,112.4 L121.9,114.6 L120.0,113.4 L118.1,114.6 L118.6,112.4 L117.0,111.0 L119.2,110.8ZM74.0,146.4 L75.0,148.7 L77.4,148.9 L75.5,150.5 L76.1,152.9 L74.0,151.6 L71.9,152.9 L72.5,150.5 L70.6,148.9 L73.0,148.7ZM126.0,146.4 L127.0,148.7 L129.4,148.9 L127.5,150.5 L128.1,152.9 L126.0,151.6 L123.9,152.9 L124.5,150.5 L122.6,148.9 L125.0,148.7ZM66.0,186.2 L67.0,188.6 L69.6,188.8 L67.6,190.5 L68.2,193.1 L66.0,191.7 L63.8,193.1 L64.4,190.5 L62.4,188.8 L65.0,188.6ZM134.0,186.2 L135.0,188.6 L137.6,188.8 L135.6,190.5 L136.2,193.1 L134.0,191.7 L131.8,193.1 L132.4,190.5 L130.4,188.8 L133.0,188.6ZM58.0,220.4 L59.0,222.7 L61.4,222.9 L59.5,224.5 L60.1,226.9 L58.0,225.6 L55.9,226.9 L56.5,224.5 L54.6,222.9 L57.0,222.7ZM142.0,220.4 L143.0,222.7 L145.4,222.9 L143.5,224.5 L144.1,226.9 L142.0,225.6 L139.9,226.9 L140.5,224.5 L138.6,222.9 L141.0,222.7ZM84.0,179.2 L84.7,181.0 L86.7,181.1 L85.2,182.4 L85.6,184.3 L84.0,183.3 L82.4,184.3 L82.8,182.4 L81.3,181.1 L83.3,181.0ZM116.0,179.2 L116.7,181.0 L118.7,181.1 L117.2,182.4 L117.6,184.3 L116.0,183.3 L114.4,184.3 L114.8,182.4 L113.3,181.1 L115.3,181.0ZM78.0,211.0 L78.8,212.9 L80.9,213.1 L79.3,214.4 L79.8,216.4 L78.0,215.3 L76.2,216.4 L76.7,214.4 L75.1,213.1 L77.2,212.9ZM122.0,211.0 L122.8,212.9 L124.9,213.1 L123.3,214.4 L123.8,216.4 L122.0,215.3 L120.2,216.4 L120.7,214.4 L119.1,213.1 L121.2,212.9Z" fill="#f2d98c"/>
+<path d="M100 120C93 152 88 200 82 246Q100 251 118 246C112 200 107 152 100 122Z" fill="url(#ns-ouro)"/>
+<path d="M100 132v108M93 170h14M91 205h18" stroke="#9c7629" stroke-width="1.2" opacity=".7"/>
+<ellipse cx="100" cy="98" rx="17.5" ry="22" fill="#fbf6ea" stroke="url(#ns-ouro)" stroke-width="2"/>
+<ellipse cx="100" cy="100" rx="11" ry="14.5" fill="#5b3a25"/>
+<path d="M93.5 150C93 139 96.5 131 100 126C103.5 131 107 139 106.5 150Z" fill="#5b3a25" stroke="#3e2617" stroke-width=".8"/>
+<path d="M78 62L82 40L91 53L100 30L109 53L118 40L122 62Z" fill="url(#ns-ouro)" stroke="#9c7629" stroke-width="1"/>
+<rect x="77" y="60" width="46" height="8" rx="2" fill="url(#ns-ouro)" stroke="#9c7629" stroke-width="1"/>
+<path d="M100 14v14M94 19.5h12" stroke="#d1a94e" stroke-width="3" stroke-linecap="round"/>
+<circle cx="90" cy="64" r="1.8" fill="#fff"/><circle cx="100" cy="64" r="2.2" fill="#12305a"/><circle cx="110" cy="64" r="1.8" fill="#fff"/>
+<path d="M50 244Q100 262 150 244L146 258Q100 270 54 258Z" fill="url(#ns-ouro)" stroke="#9c7629" stroke-width="1"/>
+</symbol></svg>
+<div class="wrap">
+
+  <!-- ================= INTRO ================= -->
+  <section class="tela ativa" id="t-intro">
+    <div class="topo">✦ Novena das Correntes Quebradas ✦</div>
+    <div class="ns ns-brilho" data-img="topo" style="width:170px;height:230px;margin-top:10px"></div>
+    <h1 class="centro">Qual corrente está afastando o seu filho de você?</h1>
+    <p class="sub centro">Responda 7 perguntas rápidas e descubra qual corrente está prendendo o seu filho. No final, você recebe <b class="ouro-t">a oração para rezar por ele ainda esta noite</b>, aos pés de Nossa Senhora Aparecida.</p>
+    <div class="cartao" style="margin-top:18px">
+      <p class="serif" style="margin:0;font-size:16px;color:var(--manto)">“No século XIX, um homem chamado Zacarias passou acorrentado diante da imagem de Nossa Senhora Aparecida. Pediu para rezar. E as correntes caíram dos seus pulsos.”</p>
+    </div>
+    <button class="btn" data-acao="iniciar">Começar agora →</button>
+    <p class="nota">Leva cerca de 1 minuto · Suas respostas ficam só com você</p>
+  </section>
+
+  <!-- ================= PERGUNTAS (geradas pelo script) ================= -->
+  <section class="tela" id="t-quiz">
+    <div class="cab">
+      <div class="ns" style="width:40px;height:54px;margin:0"></div>
+      <div style="flex:1">
+        <div class="topo">Novena das Correntes Quebradas</div>
+        <div class="prog"><i id="barra"></i></div>
+        <div class="passo" id="passo" style="margin:0"></div>
+      </div>
+    </div>
+    <h2 id="pergunta" style="margin-top:14px"></h2>
+    <p class="sub" id="pergunta-sub" style="margin-top:-6px"></p>
+    <div class="ops" id="opcoes"></div>
+    <div id="campo-nome" style="display:none">
+      <input class="campo" id="nome" type="text" autocomplete="off" maxlength="30" placeholder="Primeiro nome">
+      <button class="btn" id="btn-nome" disabled>Ver o resultado</button>
+      <p class="nota">O nome será usado apenas nas orações, para você rezar por ele.</p>
+    </div>
+    <button class="voltar" data-acao="voltar">← voltar</button>
+  </section>
+
+  <!-- ================= CARREGANDO ================= -->
+  <section class="tela" id="t-carregando">
+    <div class="carregando">
+      <div class="ns pulsa" data-img="velas" style="width:150px;height:203px"></div>
+      <h2 id="carregando-titulo" style="margin-top:16px">Preparando a oração…</h2>
+      <ul class="etapas" id="etapas">
+        <li><b>✦</b> Lendo as suas respostas</li>
+        <li><b>✦</b> Identificando a corrente principal</li>
+        <li><b>✦</b> Separando a oração desta noite</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= RESULTADO ================= -->
+  <section class="tela" id="t-resultado">
+    <div class="topo">✦ Seu resultado ✦</div>
+    <div class="selo">
+      <div class="ns ns-brilho" style="width:96px;height:130px"></div>
+      <small id="r-pre"></small>
+      <div class="nome-corrente" id="r-corrente"></div>
+      <div class="seg" id="r-seg"></div>
+    </div>
+
+    <div class="cartao">
+      <h2 id="r-titulo"></h2>
+      <div id="r-texto"></div>
+      <hr class="barra-ouro">
+      <h3>Por que suas orações parecem não chegar</h3>
+      <p id="r-porque"></p>
+      <p style="margin:0">Uma corrente não se quebra com <b>conselho</b>, nem com <b>bronca</b>, nem com <b>choro escondido no banheiro</b>. Ela se quebra com a oração certa, rezada com constância, aos pés de quem já quebrou correntes antes.</p>
+    </div>
+
+    <div class="cartao borda-ouro">
+      <div class="ns marca-dagua" style="width:70px;height:95px"></div>
+      <h3>🕯️ Reze esta noite <span class="pelo-nm"></span></h3>
+      <p class="sub" style="font-size:15px">Antes de dormir, acenda uma vela (se puder), segure o terço e reze com calma:</p>
+      <div class="oracao" id="r-oracao"></div>
+      <p class="nota" style="margin-bottom:0">Ao terminar, reze 1 Ave-Maria e entregue <span class="nm"></span> nas mãos da Mãe.</p>
+    </div>
+
+    <div class="divisor">✦ ✦ ✦</div>
+
+    <h2 class="centro">Esta é só a primeira noite.</h2>
+    <p class="sub">A corrente <span id="r-cor2"></span> raramente está sozinha. Ela costuma segurar outras. Por isso preparamos a <b class="ouro-t">Novena das Correntes Quebradas</b>: 9 noites e 9 orações, uma para cada corrente que afasta um filho da mãe e de Deus. Todas trazem o nome <b class="nm ouro-t"></b>.</p>
+
+    <div class="cartao">
+      <div class="produto">
+        <div class="ns" style="width:62px;height:84px;flex:0 0 62px"></div>
+        <div><b>Novena das Correntes Quebradas</b><span>9 noites aos pés da Mãe Aparecida <span class="pelo-nm"></span></span></div>
+      </div>
+      <div data-img="produto" data-so-foto></div>
+      <div class="correntes" id="lista-correntes"></div>
+      <h3 style="margin-top:18px">O que você recebe</h3>
+      <ul class="inclui">
+        <li><b>9 orações em áudio</b> (5 a 7 minutos cada): uma por noite, uma por corrente</li>
+        <li><b>Livreto em PDF</b> com as 9 orações e espaço para escrever o nome <span class="nm-de"></span></li>
+        <li><b>Lembrete das 9 noites no seu celular</b> às 21h (ativa com um toque), para você não perder nenhuma noite</li>
+        <li><b>Bônus:</b> Consagração <span class="nm-de"></span> ao Manto de Nossa Senhora Aparecida (noite 9)</li>
+        <li><b>Bônus:</b> Oração da Mãe que Não Dorme, para as noites de madrugada em claro</li>
+      </ul>
+      <div class="preco">
+        <div class="valor" id="preco"></div>
+        <div class="forma" id="preco-forma"></div>
+      </div>
+      <a class="btn" id="cta" href="#">Quero rezar <span class="pelo-nm"></span> →</a>
+      <div class="garantia">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14 5v10c0 9-6 16-14 19C12 34 6 27 6 18V8z" fill="#0f2a55" stroke="#c9a24a" stroke-width="2"/><path d="M13 20l5 5 9-10" stroke="#ecd9a0" stroke-width="3" fill="none"/></svg>
+        <span><b>Garantia de 7 dias.</b> Reze as primeiras noites. Se sentir que não é para você, devolvemos 100% do valor. É só pedir.</span>
+      </div>
+    </div>
+
+    <h3 style="margin:22px 0 10px">Perguntas frequentes</h3>
+    <details><summary>Preciso ser católica praticante?</summary><p>Não. Basta ter fé e amor pelo seu filho. As orações são simples, em português do dia a dia, e você reza no seu ritmo.</p></details>
+    <details><summary>E se eu perder uma noite?</summary><p>Continue de onde parou. A novena não “quebra” se você atrasar um dia. O que importa é chegar até a nona noite.</p></details>
+    <details><summary>Serve para filha também?</summary><p>Sim. As orações se adaptam e você escreve o nome dela no livreto.</p></details>
+    <details><summary>Como eu recebo?</summary><p>Logo após a confirmação do pagamento, você recebe no seu e-mail o acesso ao app da novena, onde ficam os áudios e o livreto. Funciona em qualquer celular.</p></details>
+    <details><summary>Como funciona o lembrete?</summary><p>Dentro do app, com um toque você ativa o lembrete das 9 noites no seu celular. Toda noite, às 21h, o celular avisa que é hora de rezar.</p></details>
+
+    <div class="fixo"><a class="btn" id="cta2" href="#">Começar a novena hoje →</a></div>
+
+    <div class="ns" style="width:48px;height:65px;margin-top:26px;opacity:.85"></div>
+    <p class="rodape">Este é um material devocional e não substitui acompanhamento médico, psicológico ou tratamento para dependência química. Se você ou alguém da sua família estiver em risco, procure ajuda: <b>CVV 188</b> (24h, gratuito) ou o CAPS da sua cidade.</p>
+  </section>
+
+</div>
+
+<script>
+/* =================== CONFIGURAÇÃO =================== */
+const CONFIG = {
+  checkoutUrl: "https://SEU-CHECKOUT-AQUI.com/novena", // troque pelo link do checkout (Hotmart/Kiwify etc.)
+  preco: "R$ 29",
+  precoForma: "pagamento único · acesso imediato",
+  passarNomeNoCheckout: true, // adiciona ?nome=...&corrente=... (e as UTMs da página) ao link
+  imagemNossaSenhora: "imagens/nossa-senhora.webp" // deixe vazio para usar a ilustração. Ou cole o link de uma foto/arte de Nossa Senhora que você tenha direito de usar (PNG com fundo transparente fica melhor)
+  // ===== FOTOS (cole o link de cada imagem que você gerou; vazio = usa a ilustração ou esconde) =====
+  ,imagens: {
+    topo: "imagens/topo-altar.webp",        // imagem 2: Nossa Senhora no altar (topo)
+    velas: "imagens/velas.webp",       // imagem 3: Nossa Senhora cercada de velas
+    zacarias: "imagens/zacarias.webp",    // imagem 4: história de Zacarias
+    pescadores: "imagens/pescadores.webp",  // imagem 5: os três pescadores
+    produto: "imagens/capa-produto.webp"      // imagem 6: mockup celular + livreto
+  }
+};
+
+/* =================== IMAGEM DE NOSSA SENHORA EM TODAS AS TELAS =================== */
+document.querySelectorAll(".ns").forEach(el=>{
+  el.innerHTML = CONFIG.imagemNossaSenhora
+    ? `<img src="${CONFIG.imagemNossaSenhora}" alt="Nossa Senhora Aparecida">`
+    : `<svg viewBox="0 0 200 270" role="img" aria-label="Nossa Senhora Aparecida"><use href="#ns"/></svg>`;
+});
+/* fotos reais: se CONFIG.imagens tiver o link, troca a ilustração (ou mostra o espaço) pela foto */
+document.querySelectorAll("[data-img]").forEach(el=>{
+  const src = (CONFIG.imagens||{})[el.dataset.img];
+  if(!src) return;
+  el.className = "foto"; el.removeAttribute("style"); el.removeAttribute("data-so-foto");
+  el.innerHTML = `<img src="${src}" alt="Nossa Senhora Aparecida" loading="lazy">`;
+});
+
+
+/* =================== AS 9 CORRENTES =================== */
+const CORRENTES = {
+  vicios:{nome:"Corrente dos Vícios",curta:"dos vícios",
+    titulo:"Algo está tentando ocupar o lugar que é de Deus na vida d{o} {N}.",
+    texto:["Pode ser a bebida, a droga, o jogo, ou até o celular que não sai da mão. A corrente dos vícios começa pequena: “é só no fim de semana”, “é só pra relaxar”. E, quando a mãe percebe, ela já está apertando.","O vício não é falta de amor por você. É uma corrente. E corrente não se quebra na força do grito."],
+    porque:"Você talvez reze pedindo que {o} {N} “mude”. Mas quem está acorrentado não consegue mudar sozinho. Primeiro a corrente precisa cair."},
+  companhias:{nome:"Corrente das Más Companhias",curta:"das más companhias",
+    titulo:"Tem gente puxando {o} {N} para longe de casa.",
+    texto:["Você conhece aquela sensação: o telefone toca, {ele} sai, e você não sabe com quem está nem a que horas volta. As companhias erradas não chegam de uma vez. Elas vão ocupando, aos poucos, o espaço que antes era da família.","Proibir quase nunca funciona, e você já sabe disso. Quanto mais você puxa de um lado, mais eles puxam do outro."],
+    porque:"A oração genérica pede “proteção”. Mas a corrente das más companhias pede algo específico: que Deus coloque as pessoas certas no caminho d{o} {N} e afaste as erradas."},
+  revolta:{nome:"Corrente da Revolta",curta:"da revolta",
+    titulo:"Por trás da raiva d{o} {N} existe uma ferida.",
+    texto:["Responde atravessado, bate a porta, transforma qualquer conversa em briga. E você fica se perguntando onde foi que errou.","A revolta é uma corrente que prende o coração por dentro. Muitas vezes ela esconde uma dor que {o} {N} não sabe colocar em palavras."],
+    porque:"Quando a casa vira campo de batalha, a mãe passa a rezar cansada, magoada e com medo. A oração certa começa curando o ambiente antes de curar a pessoa."},
+  mentira:{nome:"Corrente da Mentira",curta:"da mentira",
+    titulo:"{O} {N} está carregando algo que não tem coragem de contar.",
+    texto:["Você sente. Mãe sempre sente. As histórias não fecham, o celular vive virado para baixo, e “tá tudo bem” virou a resposta para tudo.","A mentira é uma corrente que isola. Quanto mais {ele} esconde, mais sozinh{o} fica com aquilo que esconde."],
+    porque:"Você não precisa descobrir tudo. Precisa pedir que a verdade venha à luz sem destruir {o} {N}, e que {ele} encontre em você um lugar seguro para voltar."},
+  fe:{nome:"Corrente do Afastamento da Fé",curta:"do afastamento da fé",
+    titulo:"{O} {N} se afastou de Deus. Mas Deus não se afastou d{ele}.",
+    texto:["{Ele} já foi à missa com você, já rezou antes de dormir. Hoje diz que “não precisa disso”, ou simplesmente não vai mais.","Essa é a corrente que segura todas as outras, porque quem se afasta da fé fica sem proteção para todo o resto."],
+    porque:"Discutir religião quase sempre afasta mais. A oração faz o que a conversa não consegue: alcança o coração d{o} {N} sem precisar de convencimento."},
+  tristeza:{nome:"Corrente da Tristeza Escondida",curta:"da tristeza escondida",
+    titulo:"{O} {N} pode estar sorrindo para todo mundo e chorando por dentro.",
+    texto:["Fica trancad{o} no quarto, dorme demais ou não dorme, perdeu a vontade de coisas de que gostava. Quando você pergunta, a resposta é “nada”.","A tristeza escondida é a corrente mais silenciosa, e por isso a mais perigosa. Ela não faz barulho, só vai apertando."],
+    porque:"Sua oração alcança onde o seu abraço não alcança. Mas, junto com ela, não deixe de procurar ajuda profissional se perceber sinais de que {o} {N} não está bem."},
+  rumo:{nome:"Corrente da Falta de Rumo",curta:"da falta de rumo",
+    titulo:"{O} {N} parece parad{o} enquanto a vida passa.",
+    texto:["Não termina o que começa, não firma em trabalho nem em estudo, adia tudo para “depois”. E você fica com medo de como vai ser quando não estiver mais aqui para segurar as pontas.","Falta de rumo não é preguiça. É uma corrente que prende os pés e tira a vontade de caminhar."],
+    porque:"Você talvez reze pedindo um emprego ou uma faculdade para {o} {N}. Mas antes de qualquer porta abrir, é a corrente que precisa cair, para que {ele} tenha forças de atravessá-la."},
+  relacionamento:{nome:"Corrente do Relacionamento que Faz Mal",curta:"do relacionamento que faz mal",
+    titulo:"Alguém está tirando a paz d{o} {N}, e a sua também.",
+    texto:["Você vê {o} {N} mudando de jeito, se afastando da família, se diminuindo por causa de outra pessoa. E qualquer palavra sua parece empurrar {ele} ainda mais para lá.","Essa corrente é difícil porque vem disfarçada de amor."],
+    porque:"Atacar a outra pessoa quase sempre une o casal contra a mãe. A oração certa pede que os olhos d{o} {N} se abram no tempo de Deus, e que {ele} saiba que a porta de casa continua aberta."},
+  afastamento:{nome:"Corrente do Afastamento da Mãe",curta:"do afastamento da mãe",
+    titulo:"Existe uma distância entre você e {o} {N} que dói todos os dias.",
+    texto:["Antes vocês conversavam. Hoje as mensagens ficam sem resposta, as visitas rareiam, os abraços ficaram curtos. Você não sabe exatamente quando foi que se perderam um do outro.","Essa corrente prende os dois lados: {ele} se afasta, e você se culpa."],
+    porque:"Nossa Senhora também viu o Filho partir, e esperou. Ela entende essa dor como ninguém. A oração certa reconstrói a ponte entre o seu coração e o d{o} {N}."}
+};
+const ORDEM = ["vicios","companhias","fe","tristeza","revolta","mentira","relacionamento","rumo","afastamento"];
+
+/* =================== PERGUNTAS =================== */
+const PERGUNTAS = [
+  {id:"quem", q:"Por quem você vai rezar?", ops:[
+    {t:"Pelo meu filho", v:"m", r:"filho"}, {t:"Pela minha filha", v:"f", r:"filha"},
+    {t:"Pelo meu neto", v:"m", r:"neto"}, {t:"Pela minha neta", v:"f", r:"neta"} ]},
+  {id:"idade", q:"Qual a idade del{e} hoje?", ops:[
+    {t:"Entre 12 e 17 anos", s:{companhias:1,revolta:1}},
+    {t:"Entre 18 e 25 anos", s:{rumo:1,vicios:1}},
+    {t:"Entre 26 e 35 anos", s:{relacionamento:1,afastamento:1}},
+    {t:"Mais de 35 anos", s:{afastamento:1,fe:1}} ]},
+  {id:"relacao", q:"Como está a relação de vocês hoje?", ops:[
+    {t:"Distante, quase não conversamos", s:{afastamento:2,tristeza:1}},
+    {t:"Muitas brigas e respostas atravessadas", s:{revolta:2}},
+    {t:"Sinto que {ele} esconde coisas de mim", s:{mentira:2,companhias:1}},
+    {t:"É boa, mas eu me preocupo muito", s:{rumo:1,tristeza:1}} ]},
+  {id:"sono", q:"O que mais tira o seu sono quando você pensa nel{e}?", ops:[
+    {t:"As companhias com quem {ele} anda", s:{companhias:5}},
+    {t:"Bebida, drogas, jogo ou o celular", s:{vicios:5}},
+    {t:"{Ele} anda triste, fechad{o}, isolad{o}", s:{tristeza:5}},
+    {t:"Não firma em nada: estudo, trabalho, futuro", s:{rumo:5}},
+    {t:"Um relacionamento que está fazendo mal", s:{relacionamento:5}},
+    {t:"{Ele} se afastou de Deus", s:{fe:5}} ]},
+  {id:"conversa", q:"Quando você tenta conversar, o que costuma acontecer?", ops:[
+    {t:"{Ele} se fecha e vai para o quarto", s:{tristeza:2,afastamento:1}},
+    {t:"Vira discussão", s:{revolta:2}},
+    {t:"Diz que está tudo bem, mas eu sei que não está", s:{mentira:2}},
+    {t:"Mal conseguimos conversar (não atende, mora longe)", s:{afastamento:2}} ]},
+  {id:"fe", q:"E a fé del{e} hoje?", ops:[
+    {t:"Ainda vai à igreja comigo", s:{}},
+    {t:"Ia, mas parou de ir", s:{fe:2}},
+    {t:"Nunca se interessou muito", s:{fe:1}},
+    {t:"Diz que não acredita ou faz pouco caso", s:{fe:3,revolta:1}} ]},
+  {id:"tempo", q:"Há quanto tempo você reza por essa situação?", ops:[
+    {t:"Começou há pouco tempo", v:"pouco"},
+    {t:"Alguns meses", v:"meses"},
+    {t:"Mais de um ano", v:"ano"},
+    {t:"Tantos anos que já perdi a conta", v:"anos"} ]},
+  {id:"nome", q:"Qual o primeiro nome del{e}?", sub:"Vamos colocar o nome nas orações, para você rezar por {ele} pessoalmente.", tipo:"nome"}
+];
+
+/* =================== ESTADO + PRONOMES =================== */
+const st = {i:0, resp:{}, sexo:"m", nome:""};
+function pron(str){
+  const f = st.sexo==="f";
+  return str
+    .replace(/\{N\}/g, st.nome || (f?"sua filha":"seu filho"))
+    .replace(/\{O\}/g, f?"A":"O").replace(/\{o\}/g, f?"a":"o")
+    .replace(/\{Ele\}/g, f?"Ela":"Ele").replace(/\{ele\}/g, f?"ela":"ele")
+    .replace(/\{e\}/g, f?"a":"e");
+}
+const $ = s=>document.querySelector(s);
+function mostra(id){document.querySelectorAll(".tela").forEach(t=>t.classList.toggle("ativa",t.id===id));window.scrollTo(0,0);}
+function track(ev,data){ try{ if(window.fbq) fbq(["Lead","InitiateCheckout","ViewContent"].includes(ev)?"track":"trackCustom",ev,data||{}); if(window.dataLayer) dataLayer.push({event:ev,...(data||{})}); }catch(e){} }
+
+/* =================== QUIZ =================== */
+function render(){
+  const p = PERGUNTAS[st.i];
+  $("#barra").style.width = ((st.i)/PERGUNTAS.length*100+6)+"%";
+  $("#passo").textContent = `Pergunta ${st.i+1} de ${PERGUNTAS.length}`;
+  $("#pergunta").textContent = pron(p.q);
+  $("#pergunta-sub").textContent = p.sub ? pron(p.sub) : "";
+  const box = $("#opcoes"); box.innerHTML = "";
+  $("#campo-nome").style.display = p.tipo==="nome" ? "block" : "none";
+  if(p.tipo==="nome"){ setTimeout(()=>$("#nome").focus(),250); return; }
+  p.ops.forEach((o,k)=>{
+    const b = document.createElement("button");
+    b.className = "op" + (st.resp[p.id]===k ? " sel":"");
+    b.innerHTML = `<span class="ic">✓</span><span>${pron(o.t)}</span>`;
+    b.onclick = ()=>{
+      st.resp[p.id]=k;
+      if(p.id==="quem"){ st.sexo = o.v; st.rel = o.r; }
+      b.classList.add("sel");
+      setTimeout(()=>{ st.i++; render(); }, 220);
+    };
+    box.appendChild(b);
+  });
+}
+function iniciar(){ st.i=0; mostra("t-quiz"); render(); track("QuizIniciado"); }
+function voltar(){ if(st.i===0){ mostra("t-intro"); return; } st.i--; render(); }
+
+$("#nome").addEventListener("input",e=>{ $("#btn-nome").disabled = e.target.value.trim().length<2; });
+$("#nome").addEventListener("keydown",e=>{ if(e.key==="Enter" && !$("#btn-nome").disabled) $("#btn-nome").click(); });
+$("#btn-nome").onclick = ()=>{
+  const n = $("#nome").value.trim().split(/\s+/)[0];
+  st.nome = n.charAt(0).toUpperCase()+n.slice(1).toLowerCase();
+  track("Lead",{});
+  carregar();
+};
+document.addEventListener("click",e=>{
+  const a = e.target.closest("[data-acao]"); if(!a) return;
+  if(a.dataset.acao==="iniciar") iniciar();
+  if(a.dataset.acao==="voltar") voltar();
+});
+
+/* =================== PONTUAÇÃO =================== */
+function calcular(){
+  const pts = Object.fromEntries(ORDEM.map(k=>[k,0]));
+  PERGUNTAS.forEach(p=>{
+    if(!p.ops) return; const k = st.resp[p.id]; if(k==null) return;
+    const s = p.ops[k].s || {}; for(const c in s) pts[c]+=s[c];
+  });
+  const rank = ORDEM.slice().sort((a,b)=>pts[b]-pts[a] || ORDEM.indexOf(a)-ORDEM.indexOf(b));
+  return {principal:rank[0], segunda:rank[1]};
+}
+
+/* =================== CARREGANDO =================== */
+function carregar(){
+  mostra("t-carregando");
+  $("#carregando-titulo").textContent = `Preparando a oração d${st.sexo==="f"?"a":"o"} ${st.nome}…`;
+  const lis = document.querySelectorAll("#etapas li");
+  lis.forEach(l=>l.classList.remove("feito"));
+  lis.forEach((l,k)=>setTimeout(()=>l.classList.add("feito"), 700*(k+1)));
+  setTimeout(resultado, 700*lis.length+700);
+}
+
+/* =================== RESULTADO =================== */
+function resultado(){
+  const {principal,segunda} = calcular();
+  const C = CORRENTES[principal], C2 = CORRENTES[segunda];
+  const f = st.sexo==="f", o = f?"a":"o", O = f?"A":"O";
+  document.querySelectorAll(".nm").forEach(e=>e.textContent = st.nome);
+  document.querySelectorAll(".pelo-nm").forEach(e=>e.textContent = `pel${o} ${st.nome}`);
+  document.querySelectorAll(".nm-de").forEach(e=>e.textContent = `d${o} ${st.nome}`);
+  $("#r-pre").textContent = `A corrente principal d${o} ${st.nome} é a`;
+  $("#r-corrente").textContent = C.nome;
+  $("#r-seg").textContent = `E ela está segurando a corrente ${C2.curta}.`;
+  $("#r-titulo").textContent = pron(C.titulo);
+  $("#r-texto").innerHTML = C.texto.map(t=>`<p>${pron(t)}</p>`).join("");
+  const tempoTxt = {pouco:"", meses:"Há meses você reza por isso. ", ano:"Há mais de um ano você reza por isso. ", anos:"Há tantos anos você reza por isso que já perdeu a conta. "}[PERGUNTAS[6].ops[st.resp.tempo]?.v] || "";
+  $("#r-porque").textContent = tempoTxt + pron(C.porque);
+  $("#r-cor2").textContent = C.curta;
+  $("#r-oracao").innerHTML =
+    `Ó Mãe Aparecida, que diante de Zacarias fizestes cair as correntes, olhai agora para ${f?"a minha":"o meu"} ${st.rel||(f?"filha":"filho")} <em>${st.nome}</em>.<br><br>`+
+    `Vós conheceis o coração d${o} ${st.nome} melhor do que eu. Coloco aos vossos pés a <em>${C.nome.toLowerCase()}</em>, que hoje ${f?"a":"o"} prende e ${f?"a":"o"} afasta de mim e de Deus.<br><br>`+
+    `Onde a minha voz já não alcança, que alcance o vosso amor. Cobri ${st.nome} com o vosso manto, intercedei por ${f?"ela":"ele"} junto ao vosso Filho Jesus e não deixeis que nada ${f?"a":"o"} separe d'Ele.<br><br>`+
+    `Nossa Senhora da Conceição Aparecida, rogai por <em>${st.nome}</em>. Amém.`;
+  const lista = $("#lista-correntes"); lista.innerHTML="";
+  ORDEM.forEach(k=>{ const s=document.createElement("span"); s.textContent=CORRENTES[k].nome.replace("Corrente ",""); if(k===principal||k===segunda) s.className="hl"; lista.appendChild(s); });
+  $("#preco").textContent = CONFIG.preco; $("#preco-forma").textContent = CONFIG.precoForma;
+  let url = CONFIG.checkoutUrl;
+  if(CONFIG.passarNomeNoCheckout){
+    const u = new URL(url, location.href);
+    new URLSearchParams(location.search).forEach((v,k)=>{ if(/^utm_|^src$|^sck$|^fbclid$/.test(k)) u.searchParams.set(k,v); });
+    u.searchParams.set("nome", st.nome); u.searchParams.set("corrente", principal);
+    url = u.toString();
+  }
+  ["#cta","#cta2"].forEach(s=>{ const a=$(s); a.href=url; a.onclick=()=>track("InitiateCheckout",{corrente:principal}); });
+  mostra("t-resultado");
+  track("ResultadoVisto",{corrente:principal});
+}
+</script>
+</body>
+</html>
